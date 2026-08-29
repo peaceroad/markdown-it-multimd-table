@@ -1,6 +1,12 @@
-[![GitHub Action](https://github.com/redbug312/markdown-it-multimd-table/workflows/Node.js/badge.svg)](https://github.com/redbug312/markdown-it-multimd-table/actions)
-[![NPM version](https://img.shields.io/npm/v/markdown-it-multimd-table.svg?style=flat)](https://www.npmjs.org/package/markdown-it-multimd-table)
-[![Coverage Status](https://coveralls.io/repos/redbug312/markdown-it-multimd-table/badge.svg?branch=master&service=github)](https://coveralls.io/github/redbug312/markdown-it-multimd-table?branch=master)
+# @peaceroad/markdown-it-multimd-table
+
+[![GitHub Action](https://github.com/peaceroad/markdown-it-multimd-table/actions/workflows/node.yml/badge.svg)](https://github.com/peaceroad/markdown-it-multimd-table/actions)
+[![NPM version](https://img.shields.io/npm/v/%40peaceroad%2Fmarkdown-it-multimd-table.svg?style=flat)](https://www.npmjs.org/package/@peaceroad/markdown-it-multimd-table)
+
+This package is a fork of
+[redbug312/markdown-it-multimd-table](https://github.com/redbug312/markdown-it-multimd-table).
+It adds markdown-it 15 support and preserves section boundaries in multiline
+table headers.
 
 MultiMarkdown table syntax plugin for markdown-it markdown parser
 
@@ -40,11 +46,11 @@ there are weird results for sensible inputs.
 ```javascript
 // defaults
 var md = require('markdown-it')()
-            .use(require('markdown-it-multimd-table'));
+            .use(require('@peaceroad/markdown-it-multimd-table'));
 
 // full options list (equivalent to defaults)
 var md = require('markdown-it')()
-            .use(require('markdown-it-multimd-table'), {
+            .use(require('@peaceroad/markdown-it-multimd-table'), {
               multiline:  false,
               rowspan:    false,
               headerless: false,
@@ -57,13 +63,13 @@ md.render(/*...*/)
 
 For a quick demo:
 ```javascript
-$ mkdir markdown-it-multimd-table
-$ cd markdown-it-multimd-table
-$ npm install markdown-it markdown-it-multimd-table --prefix .
+$ mkdir multimd-table-demo
+$ cd multimd-table-demo
+$ npm install markdown-it @peaceroad/markdown-it-multimd-table --prefix .
 $ vim test.js
 
     var md = require('markdown-it')()
-                .use(require('markdown-it-multimd-table'));
+                .use(require('@peaceroad/markdown-it-multimd-table'));
 
     const exampleTable =
     "|             |          Grouping           || \n" +

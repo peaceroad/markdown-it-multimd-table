@@ -1,7 +1,7 @@
 {
-  "name": "markdown-it-multimd-table",
-  "version": "4.2.3",
-  "description": "Multimarkdown table for markdown-it markdown parser.",
+  "name": "@peaceroad/markdown-it-multimd-table",
+  "version": "4.2.3-p7d.1",
+  "description": "Fork of markdown-it-multimd-table with markdown-it 15 support and multiline header fixes.",
   "keywords": [
     "markdown-it-plugin",
     "markdown-it",
@@ -9,13 +9,18 @@
     "multimarkdown",
     "table"
   ],
-  "repository": "redbug312/markdown-it-multimd-table",
+  "repository": "peaceroad/markdown-it-multimd-table",
+  "homepage": "https://github.com/peaceroad/markdown-it-multimd-table#readme",
+  "bugs": {
+    "url": "https://github.com/peaceroad/markdown-it-multimd-table/issues"
+  },
   "author": "redbug312",
   "license": "MIT",
   "main": "dist/index.cjs.js",
   "module": "index.mjs",
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "require": "./dist/index.cjs.js",
       "import": "./index.mjs"
     },
@@ -25,13 +30,19 @@
     }
   },
   "files": [
+    "index.d.ts",
     "index.mjs",
     "lib/",
     "dist/"
   ],
   "types": "index.d.ts",
   "scripts": {
-    "test": "make test"
+    "test": "make test",
+    "build": "rollup --config",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
     "@rollup/plugin-babel": "^6.0.4",

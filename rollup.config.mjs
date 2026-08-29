@@ -4,6 +4,7 @@ import { babel } from '@rollup/plugin-babel'
 import { readFileSync } from 'fs'
 
 const pkg = JSON.parse(readFileSync(new URL('package.json', import.meta.url)))
+const packageName = pkg.name.split('/').pop()
 
 function globalName (name) {
   const parts = name.split('-')
@@ -17,9 +18,9 @@ const config_umd_full = {
   input: 'index.mjs',
   output: [
     {
-      file: `dist/${pkg.name}.js`,
+      file: `dist/${packageName}.js`,
       format: 'umd',
-      name: globalName(pkg.name),
+      name: globalName(packageName),
       plugins: [
         // Here terser is used only to force ascii output
         terser({
@@ -30,9 +31,9 @@ const config_umd_full = {
       ]
     },
     {
-      file: `dist/${pkg.name}.min.js`,
+      file: `dist/${packageName}.min.js`,
       format: 'umd',
-      name: globalName(pkg.name),
+      name: globalName(packageName),
       plugins: [
         terser({
           format: { ascii_only: true }

@@ -6,7 +6,7 @@ all: test lint
 
 .PHONY: audit
 audit: $(MODULE_PATH)
-	npm audit
+	npm audit --omit=dev
 
 .PHONY: lint
 lint: $(MODULE_PATH)

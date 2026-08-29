@@ -42,22 +42,20 @@ try {
   ], rootDir, true)
   const packResult = JSON.parse(packOutput)
   const packed = Array.isArray(packResult) ? packResult[0] : Object.values(packResult)[0]
-  const packedFiles = new Set(packed.files.map(function (file) { return file.path }))
-
-  for (const path of [
+  const packedFiles = packed.files.map(function (file) { return file.path }).sort()
+  const expectedFiles = [
+    'LICENSE',
+    'README.md',
     'dist/index.cjs.js',
     'dist/markdown-it-multimd-table.js',
     'dist/markdown-it-multimd-table.min.js',
     'index.d.ts',
     'index.mjs',
     'lib/dfa.mjs',
-    'lib/table.mjs'
-  ]) {
-    assert.ok(packedFiles.has(path), `missing packed file: ${path}`)
-  }
-  for (const path of ['package-lock.json', 'rollup.config.mjs', 'test/test.mjs']) {
-    assert.ok(!packedFiles.has(path), `development file was packed: ${path}`)
-  }
+    'lib/table.mjs',
+    'package.json'
+  ].sort()
+  assert.deepEqual(packedFiles, expectedFiles)
 
   const tarballPath = join(packDir, packed.filename).replaceAll('\\', '/')
   const packageName = packed.name

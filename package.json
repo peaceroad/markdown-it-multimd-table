@@ -39,7 +39,8 @@
   "scripts": {
     "test": "make test",
     "test:package": "node support/package-consumer.mjs",
-    "build": "rollup --config",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && rollup --config",
     "prepack": "npm run build"
   },
   "publishConfig": {

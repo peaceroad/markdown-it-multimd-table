@@ -5,6 +5,7 @@ import { readFileSync } from 'fs'
 
 const pkg = JSON.parse(readFileSync(new URL('package.json', import.meta.url)))
 const packageName = pkg.name.split('/').pop()
+const repositoryUrl = pkg.homepage.replace(/#readme$/, '')
 
 function globalName (name) {
   const parts = name.split('-')
@@ -46,7 +47,7 @@ const config_umd_full = {
     babel({ babelHelpers: 'bundled' }),
     {
       banner () {
-        return `/*! ${pkg.name} ${pkg.version} https://github.com/${pkg.repository} @license ${pkg.license} */`
+        return `/*! ${pkg.name} ${pkg.version} ${repositoryUrl} @license ${pkg.license} */`
       }
     }
   ]

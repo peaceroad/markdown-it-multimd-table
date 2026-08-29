@@ -9,7 +9,10 @@
     "multimarkdown",
     "table"
   ],
-  "repository": "peaceroad/markdown-it-multimd-table",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peaceroad/markdown-it-multimd-table.git"
+  },
   "homepage": "https://github.com/peaceroad/markdown-it-multimd-table#readme",
   "bugs": {
     "url": "https://github.com/peaceroad/markdown-it-multimd-table/issues"

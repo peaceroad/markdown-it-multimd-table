@@ -38,6 +38,7 @@
   "types": "index.d.ts",
   "scripts": {
     "test": "make test",
+    "test:package": "node support/package-consumer.mjs",
     "build": "rollup --config",
     "prepack": "npm run build"
   },

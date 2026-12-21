@@ -1,6 +1,6 @@
 {
   "name": "@peaceroad/markdown-it-multimd-table",
-  "version": "4.2.3-p7d.2",
+  "version": "4.2.3-p7d.3",
   "description": "Fork of markdown-it-multimd-table with markdown-it 15 support and multiline header fixes.",
   "keywords": [
     "markdown-it-plugin",

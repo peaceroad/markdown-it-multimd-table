@@ -6,12 +6,11 @@ The [README](../README.md) covers the shared syntax. The scoped package is
 built from the `package-p7d` branch.
 
 The fork supports markdown-it 15 and keeps the end of the header in the
-token stream when a header row spans multiple source lines. The published
-`4.2.3-p7d.3` includes those fixes. The current branch also checks
+token stream when a header row spans multiple source lines. Version
+`4.2.3-p7d.3` includes those fixes. Version `4.2.3-p7d.4` also checks
 [span boundaries](#spans-and-optional-attributes), handles
 [both attrs providers](#comparing-attrs-providers) and can
-[report hidden content](#reporting-hidden-content). These additions are
-absent from the published `4.2.3-p7d.3` package.
+[report hidden content](#reporting-hidden-content).
 
 ## Quick start
 
@@ -193,12 +192,12 @@ The plugin never writes to the console.
 ### Comparing attrs providers
 
 The following cases use markdown-it `15.2.1`, three columns, default
-attribute delimiters and no filters. The middle columns show the published
-MultiMarkdown `4.2.3-p7d.3` with one provider at a time. The last column
-shows the current source with either provider. For the first case, use
+attribute delimiters and no filters. The middle columns show MultiMarkdown
+`4.2.3-p7d.3` with one provider at a time. The last column shows
+`4.2.3-p7d.4` with either provider. For the first case, use
 `| e | 5 ||` below a three-column header.
 
-| Case | @peaceroad/markdown-it-attrs 5.0.1-p7d.2 | markdown-it-attrs 5.0.1 (upstream) | Current source with either |
+| Case | @peaceroad/markdown-it-attrs 5.0.1-p7d.2 | markdown-it-attrs 5.0.1 (upstream) | 4.2.3-p7d.4 with either provider |
 | --- | --- | --- | --- |
 | Final implicit span on `5` | Keeps `5` | Hides `5` | Keeps `5` across two columns |
 | Headerless row with `a {colspan=2}` | Hides `extra` | Shows `extra` | Keeps `a` and `b`, hides `extra` |

@@ -49,6 +49,7 @@ try {
     'dist/index.cjs.js',
     'dist/markdown-it-multimd-table.js',
     'dist/markdown-it-multimd-table.min.js',
+    'docs/p7d.md',
     'index.d.ts',
     'index.mjs',
     'lib/attrs.mjs',

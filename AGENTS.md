@@ -7,12 +7,23 @@ plugin in `index.mjs` replaces markdown-it's `table` block rule. Keep the
 browser runtime independent of Node.js and of the optional companion plugins.
 Use LF for text files.
 
+## Fork documentation
+
+- Follow the upstream README structure. Limit edits to package identity,
+  working installation examples, clear corrections and one direct link
+  to the [p7d guide](docs/p7d.md) on the `package-p7d` branch. The link
+  in the README must also work from npm.
+- Document fork-specific features, compatibility examples, diagnostics
+  and release differences in `docs/p7d.md`. Keep it in the package
+  inventory. JSDoc writes to `docs/` too. Ignore generated files and
+  check that building the docs preserves the guide.
+
 ## Parsing and source positions
 
 - The syntax options are `multiline`, `rowspan`, `headerless` (off by
   default), `multibody` and `autolabel` (on by default). The separate
   `tableDiagnostics` policy defaults to `false`. Keep `index.d.ts`, the
-  README and the option tests in sync.
+  p7d guide and the option tests in sync.
 - `lib/table.mjs` shares the two grammars for single and multiple bodies.
   Matchers, actions and row data belong to an individual block parse.
   Keep a pipe-free caption eligible as the first line.
@@ -92,10 +103,12 @@ Use LF for text files.
   in both installation orders. Include table-ex, strong-ja and CJK line
   handling after attributes. Test the two working repositories together
   when changing a shared token contract.
-- On attrs upgrades, recheck the README comparison against the published
-  parser and the working source separately. Capture callbacks even when
-  the HTML matches. Check that enabling diagnostics preserves tokens and
-  HTML, and that a clean render clears only this plugin's own reports.
+- On attrs upgrades, verify the
+  [attrs comparison](docs/p7d.md#comparing-attrs-providers) against the
+  published parser and the working source separately. Capture callbacks
+  even when the HTML matches. Check that enabling diagnostics preserves
+  tokens and HTML, and that a clean render clears only this plugin's own
+  reports.
 - Measure silent probes separately from full parsing and rendering.
   Compare identical inputs in alternating order and use structural
   counters in regression tests instead of elapsed-time thresholds.

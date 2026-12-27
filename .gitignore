@@ -2,5 +2,6 @@ bower_components/
 coverage/
 node_modules/
 
-docs/
+/docs/*
+!/docs/p7d.md
 biome.json

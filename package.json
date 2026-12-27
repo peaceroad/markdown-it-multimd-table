@@ -36,7 +36,8 @@
     "index.d.ts",
     "index.mjs",
     "lib/",
-    "dist/"
+    "dist/",
+    "docs/p7d.md"
   ],
   "types": "index.d.ts",
   "scripts": {

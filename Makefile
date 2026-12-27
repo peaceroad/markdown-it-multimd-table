@@ -14,7 +14,7 @@ lint: $(MODULE_PATH)
 
 .PHONY: test
 test: $(MODULE_PATH)
-	$(ENV) c8 --exclude=dist --exclude=test --reporter=text --reporter=html --reporter=lcov mocha --bail
+	npm test
 
 .PHONY: fmt
 fmt: $(MODULE_PATH)

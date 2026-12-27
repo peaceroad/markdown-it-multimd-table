@@ -51,7 +51,9 @@ try {
     'dist/markdown-it-multimd-table.min.js',
     'index.d.ts',
     'index.mjs',
+    'lib/attrs.mjs',
     'lib/dfa.mjs',
+    'lib/diagnostics.mjs',
     'lib/table.mjs',
     'package.json'
   ].sort()
@@ -64,9 +66,10 @@ try {
     type: 'module',
     dependencies: {
       [packageName]: `file:${tarballPath}`,
-      '@peaceroad/markdown-it-table-ex': '0.3.4',
-      'markdown-it': '15.0.1',
-      typescript: '7.0.2'
+      '@peaceroad/markdown-it-table-ex': '0.4.0',
+      'markdown-it': '15.2.1',
+      'markdown-it-attrs': '5.0.1',
+      typescript: '7.1.2'
     }
   }, null, 2))
 
@@ -75,6 +78,7 @@ import assert from 'node:assert/strict'
 import MarkdownIt from 'markdown-it'
 import multimdTable from '${packageName}'
 import tableEx from '@peaceroad/markdown-it-table-ex'
+import attrs from 'markdown-it-attrs'
 
 const source = [
   '| Col | Col | ' + String.fromCharCode(92),
@@ -90,7 +94,10 @@ const html = new MarkdownIt()
   .render(source)
 
 assert.match(html, /<\\/thead>\\n<tbody>/)
-console.log('ESM and table-ex smoke test passed')
+const merged = new MarkdownIt().use(tableEx).use(multimdTable).use(attrs)
+  .render('| A | B | C |\\n| - | - | - |\\n| e | 5 ||')
+assert.ok(merged.includes('<td colspan="2">5</td>'))
+console.log('ESM, table-ex and upstream attrs smoke test passed')
 `.trimStart())
 
   writeFileSync(join(consumerDir, 'cjs-smoke.cjs'), `
@@ -100,21 +107,33 @@ const multimdTable = require('${packageName}')
 
 const html = new MarkdownIt().use(multimdTable).render('A | B\\n--- | ---\\n1 | 2')
 assert.match(html, /<table>/)
-console.log('CommonJS smoke test passed')
+const env = {}
+const noHead = new MarkdownIt().use(require('markdown-it-attrs'))
+  .use(multimdTable, { headerless: true, tableDiagnostics: true })
+  .render('| - | - | - |\\n| a {colspan=2} | b | **extra** |', env)
+assert.deepEqual(env.multimdTableDiagnostics, [
+  { type: 'table-cell-hidden', reason: 'column-overflow', map: [1, 2], count: 1 }
+])
+assert.ok(noHead.includes('<td colspan="2">a</td>'))
+assert.ok(!noHead.includes('extra'))
+console.log('CommonJS and upstream attrs smoke test passed')
 `.trimStart())
 
   writeFileSync(join(consumerDir, 'type-smoke.mts'), `
 import MarkdownIt from 'markdown-it'
 import multimdTable from '${packageName}'
 
-new MarkdownIt().use(multimdTable, { multiline: true, rowspan: true })
+const env: { multimdTableDiagnostics?: multimdTable.TableDiagnostic[] } = {}
+new MarkdownIt().use(multimdTable, { multiline: true, rowspan: true, tableDiagnostics: true }).render('x', env)
 `.trimStart())
 
   writeFileSync(join(consumerDir, 'type-smoke.cts'), `
 import MarkdownIt = require('markdown-it')
 import multimdTable = require('${packageName}')
 
-new MarkdownIt().use(multimdTable, { headerless: true })
+new MarkdownIt().use(multimdTable, { headerless: true, tableDiagnostics: 'strict' })
+// @ts-expect-error only boolean or 'strict' is supported
+multimdTable(new MarkdownIt(), { tableDiagnostics: 'warn' })
 `.trimStart())
 
   writeFileSync(join(consumerDir, 'tsconfig.json'), JSON.stringify({

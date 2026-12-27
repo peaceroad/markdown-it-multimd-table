@@ -48,6 +48,35 @@ describe('table recognition', function () {
     check('A | B\nx | y', true, false)
   })
 
+  it('stops lookahead when the first real row and separator are known', function () {
+    for (const first of ['A | B\n--- | ---', '--- | ---\na | b', '[Title]\n--- | ---\na | b']) {
+      const state = new md.block.State(first + '\n' + '| more | rows |\n'.repeat(400), md, {}, [])
+      const next = first.split('\n').length
+      Object.defineProperty(state.bMarks, next, {
+        get () { assert.fail('lookahead reached an unnecessary body row') }
+      })
+      assert.equal(table(options, state, 0, state.lineMax, true), true)
+      assert.equal(state.line, 0)
+      assert.deepEqual(state.tokens, [])
+    }
+  })
+
+  it('scans each header and continuation line once and keeps its final cell', function () {
+    const src = ['| A | B | \\', '| X | Y |', '| - | - |', 'a | b \\', 'c | d'].join('\n')
+    const state = new md.block.State(src, md, {}, [])
+    const visits = new Set()
+    const skip = state.skipSpacesBack
+    state.skipSpacesBack = function (pos, head) {
+      assert.ok(!visits.has(pos), 'duplicate scan ending at ' + pos)
+      visits.add(pos)
+      return skip.call(this, pos, head)
+    }
+    assert.equal(table(options, state, 0, state.lineMax, false), true)
+    const rows = state.tokens.filter(t => t.type === 'tr_open')
+    assert.deepEqual(rows.map(t => t.map), [[0, 2], [3, 5]])
+    assert.deepEqual(state.tokens.filter(t => t.type === 'inline').map(t => t.content), ['A\n X', 'B\n Y', 'a\nc', 'b\n d'])
+  })
+
   it('keeps a link at the start of a header distinct from a caption', function () {
     const html = md.render('[A](/a) | B\n--- | ---\nx | y')
     assert.match(html, /<th><a href="\/a">A<\/a><\/th>/)
@@ -63,12 +92,13 @@ describe('table recognition', function () {
     assert.equal(md.render(source), first)
   })
 
-  it('ignores empty cells at the left edge and after a rowspan', function () {
+  it('ignores a leading empty slot and preserves a wider horizontal marker', function () {
     const parser = markdownit().use(multimd_table, { rowspan: true })
     const html = parser.render('A | B\n--- | ---\n||x|\n|a|b|\n|^^||')
     assert.match(html, /<td>x<\/td>/)
-    assert.match(html, /<td rowspan="2">a<\/td>/)
-    assert.doesNotMatch(html, /colspan/)
+    assert.match(html, /<td>a<\/td>\n<td>b<\/td>/)
+    assert.doesNotMatch(html, /rowspan/)
+    assert.match(html, /<td colspan="2">\^\^<\/td>/)
   })
 })
 

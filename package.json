@@ -40,7 +40,7 @@
   ],
   "types": "index.d.ts",
   "scripts": {
-    "test": "make test",
+    "test": "c8 --exclude=dist --exclude=test --reporter=text --reporter=html --reporter=lcov mocha --bail",
     "test:package": "node support/package-consumer.mjs",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "npm run clean && rollup --config",
@@ -50,16 +50,21 @@
     "access": "public"
   },
   "devDependencies": {
-    "@rollup/plugin-babel": "^6.0.4",
-    "@rollup/plugin-node-resolve": "^15.2.3",
-    "@rollup/plugin-terser": "^1.0.0",
-    "c8": "^8.0.1",
-    "eslint": "^8.55.0",
+    "@peaceroad/markdown-it-attrs": "^5.0.1-p7d.2",
+    "@peaceroad/markdown-it-cjk-breaks-mod": "^0.2.2",
+    "@peaceroad/markdown-it-strong-ja": "^0.12.0",
+    "@peaceroad/markdown-it-table-ex": "^0.4.0",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "c8": "^12.0.0",
+    "eslint": "^8.57.1",
     "eslint-config-standard": "^17.1.0",
     "jsdoc": "^4.0.5",
-    "markdown-it": "^15.0.1",
+    "markdown-it": "^15.2.1",
+    "markdown-it-attrs": "^5.0.1",
     "markdown-it-testgen": "^0.1.6",
-    "mocha": "^10.2.0",
-    "rollup": "^4.63.1"
+    "mocha": "^12.0.3",
+    "rollup": "^5.2.1"
   }
 }
